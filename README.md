@@ -10,13 +10,6 @@
 
 This project demonstrates the four fundamental principles of Object-Oriented Programming (OOP) using PHP. Each question is implemented separately to demonstrate how the principles are applied in practical programming scenarios.
 
-The four principles covered are:
-
-1. Encapsulation
-2. Inheritance
-3. Polymorphism
-4. Abstraction
-
 ## Project Structure
 
 - **q1-encapsulation/** – Demonstrates encapsulation.
@@ -24,14 +17,6 @@ The four principles covered are:
 - **q3-polymorphism/** – Demonstrates polymorphism.
 - **q4-abstraction/** – Demonstrates abstraction.
 - **README.md** – Contains project information, running instructions, program outputs and explanations.
-
-## Requirements
-
-- PHP 8.5 or later
-- Visual Studio Code or another code editor
-- Command-line terminal
-
----
 
 ## Question 1: Encapsulation (Student Academic Record)
 
@@ -100,6 +85,73 @@ The `$studentId` property is declared as `public readonly string` because the st
 The `$scores` property is declared as private because scores should not be accessed or modified directly from outside the class. Keeping it private protects the academic record from unauthorized changes. Scores can only be added through the `addScore()` method, which validates the course code, score range and duplicate entries before storing them.
 
 ---
+
+
+---
+
+## Question 2: Inheritance (Campus Shop Products)
+
+### How to Run
+
+Open a terminal in the project directory and execute:
+
+```powershell
+cd q2-inheritance
+php index.php
+```
+
+### Actual Program Output
+
+```text
+CAMPUS SHOP PRODUCTS
+--------------------
+
+PRODUCT SUMMARIES
+Banku 10 balls (FD-001) - GHS 120.00 | Expiry Date: 2026-01-15
+Milk (FD-002) - GHS 85.00 | Expiry Date: 2027-06-30
+Laptop (EL-001) - GHS 6500.00 | Warranty: 24 months
+Samsung Galaxy (SP-001) - GHS 8500.00 | Warranty: 24 months | Storage: 256GB
+
+FOOD EXPIRY CHECK
+Banku expired: Yes
+Milk expired: No
+
+SMARTPHONE AFTER 10% DISCOUNT
+Samsung Galaxy (SP-001) - GHS 7650.00 | Warranty: 24 months | Storage: 256GB
+
+INHERITANCE CHECK
+Is SmartPhone a Product? Yes
+Direct parent class: ElectronicItem
+
+FINAL METHOD CHECK
+getSku() is final in Product and cannot be overridden by subclasses.
+```
+
+### Explanation of Inheritance
+
+Inheritance is an Object-Oriented Programming principle that allows a class to acquire the properties and methods of another class. It promotes code reuse and allows related classes to share common functionality.
+
+In this program, `Product` is the parent class containing common properties and methods such as name, price, SKU, `getSummary()` and `applyDiscount()`.
+
+`FoodItem` and `ElectronicItem` inherit from `Product`, while `SmartPhone` inherits from `ElectronicItem`. This allows a smartphone to inherit features from both `ElectronicItem` and `Product` through the inheritance hierarchy.
+
+### Why SmartPhone Can Use $this->name but Not $this->sku
+
+The `$name` property is declared as `protected` in the `Product` class. This means it can be accessed within the Product class and its subclasses, including `SmartPhone`.
+
+However, `$sku` is declared as `private`. A private property can only be accessed directly within the class where it is declared. Therefore, `SmartPhone` cannot directly access `$sku`.
+
+To access the SKU from outside the `Product` class, the program uses the public `getSku()` method.
+
+### Why Overriding getSku() in FoodItem Fails
+
+The `getSku()` method is declared as `final` in the `Product` class. In PHP, a final method cannot be overridden by any subclass.
+
+Therefore, attempting to declare another `getSku()` method inside `FoodItem` results in a fatal error because PHP does not allow subclasses to override final methods.
+
+**Actual PHP error:**
+Fatal error: Cannot override final method Product::getSku() in test-override.php on line 9
+
 
 ## AI Usage Declaration
 
