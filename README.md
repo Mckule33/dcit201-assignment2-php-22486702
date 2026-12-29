@@ -153,6 +153,129 @@ Therefore, attempting to declare another `getSku()` method inside `FoodItem` res
 Fatal error: Cannot override final method Product::getSku() in test-override.php on line 9
 
 
+---
+
+## Question 3: Polymorphism (Checkout Payment Methods)
+
+### How to Run
+
+Open a terminal in the project directory and execute:
+
+```powershell
+cd q3-polymorphism
+php index.php
+```
+
+### Actual Program Output
+
+```text
+ONLINE CHECKOUT
+---------------
+Amount: GHS 200.00 | Method: MTN Mobile Money | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending in 5678 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: GCB Bank Transfer | Fee: GHS 3.50 | Total: GHS 203.50
+
+TOTAL PAYMENT FEES: GHS 10.50
+
+INVALID MOBILE MONEY TEST
+Invalid phone number rejected: Phone number must contain 10 digits and start with 0.
+```
+
+### Explanation of Polymorphism
+
+Polymorphism is an Object-Oriented Programming principle that allows objects of different classes to be treated through a common interface while providing their own implementations of the same methods.
+
+In this program, the `PaymentMethod` interface defines the `getName()` and `getFee()` methods. The four payment classes implement this interface but provide different implementations based on their payment types.
+
+The `checkout()` function accepts any object that implements `PaymentMethod`. It calls the object's `getName()` and `getFee()` methods without checking its specific class.
+
+### How Checkout Produces Different Results Without Changing Its Code
+
+The `checkout()` function produces different results because each payment object provides its own implementation of the `getName()` and `getFee()` methods.
+
+For example, Mobile Money calculates a 1% fee, Card Payment calculates a 2.5% fee, Cash Payment charges no fee, and Bank Transfer charges a flat GHS 3.50.
+
+Although the same `checkout()` function is used for every payment, PHP calls the appropriate methods belonging to the actual object passed to it. This demonstrates polymorphism.
+
+### Supporting a New Payment Type Such as a Gift Voucher
+
+To support a new payment type such as a gift voucher, I would create a new `GiftVoucher` class that implements the `PaymentMethod` interface and provides its own implementations of `getName()` and `getFee()`.
+
+I would not need to modify the existing `checkout()` function or the other payment classes. The new gift voucher object could simply be added to the payments array and processed using the same checkout function.
+
+
+---
+
+## Question 4: Abstraction (Report Exporters)
+
+### How to Run
+
+Open a terminal in the project directory and execute:
+
+```powershell
+cd q4-abstraction
+php index.php
+```
+
+### Actual Program Output
+
+```text
+CSV REPORT
+----------
+Student,Course,Score
+Ama,DCIT 201,85
+Kojo,MATH 223,72
+Akosua,DCIT 203,91
+
+3 records
+Generated on 2026-12-29
+
+MARKDOWN REPORT
+---------------
+# Student Lab Scores
+
+| Student | Course | Score |
+| --- | --- | --- |
+| Ama | DCIT 201 | 85 |
+| Kojo | MATH 223 | 72 |
+| Akosua | DCIT 203 | 91 |
+
+3 records
+Generated on 2026-12-29
+
+SAVING REPORTS
+--------------
+CSV saved to: q4-abstraction/output/student-scores.csv
+Markdown saved to: q4-abstraction/output/student-scores.md
+
+ABSTRACT CLASS TEST
+Cannot instantiate ReportExporter: Cannot instantiate abstract class ReportExporter.
+```
+
+### Why export() Is Final While formatHeader() and formatRow() Are Abstract
+
+The `export()` method is declared as final to ensure that every report follows the same export process. It builds the header, processes each row and adds the footer. Making it final prevents subclasses from changing this shared process.
+
+The `formatHeader()` and `formatRow()` methods are abstract because different exporters need different formatting approaches. For example, `CsvExporter` separates values with commas, while `MarkdownExporter` formats the data as a Markdown table. Each subclass must provide its own implementation of these methods.
+
+### Comparing the Interface, Abstract Class and Trait
+
+- **Interface (`Exportable`):** Defines the methods that any exportable class must implement, namely `export()` and `getFileExtension()`. It establishes a common contract without providing the implementation.
+
+- **Abstract Class (`ReportExporter`):** Provides shared functionality for report generation. It implements the common export process, stores the report title and date, and requires subclasses to define their own header and row formatting methods.
+
+- **Trait (`Timestampable`):** Provides reusable functionality through the `stamp()` method, which generates a timestamp message. It allows the class to reuse this functionality without requiring another parent class.
+
+Together, these three features promote code reuse, consistency and flexibility in the report export system.
+
 ## AI Usage Declaration
 
-To be completed.
+## AI Usage Declaration
+
+AI tools were used during this assignment to assist with understanding OOP concepts, developing and reviewing code, debugging errors, and preparing the README documentation.
+
+I used AI assistance when I encountered programming challenges, needed clarification on PHP syntax and concepts, or required help identifying and correcting errors. AI also helped with structuring some implementations and improving the clarity and organization of the code.
+
+I personally worked through the implementation process, ran and tested the programs, reviewed the outputs, and made adjustments where necessary. I also used the explanations provided to improve my understanding of how the different OOP principles are applied in PHP.
+
